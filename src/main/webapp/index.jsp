@@ -1,16 +1,23 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>Desenvolvimento Web</title>
+    <title>Exemplo AJAX com Servlet</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="ajax.js"></script>
 </head>
 
 <body>
 
-    <h1>Desenvolvimento Web</h1>
+    <h2>Exemplo AJAX com Servlet</h2>
 
-    <p>Meu primeiro projeto Java Web.</p>
+    <p>Digite seu nome e veja a resposta do servidor sem recarregar a página:</p>
+
+    <input type="text" id="nome" placeholder="Seu nome">
+    <button id="btnEnviar">Enviar</button>
+
+    <div id="resposta"></div>
 
 </body>
 </html>

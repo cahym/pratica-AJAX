@@ -4,22 +4,24 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.ServletException;
 
+import java.io.PrintWriter;
 import java.io.IOException;
 
-@WebServlet("/hello")
-public class HelloServlet extends HttpServlet {
-
+@WebServlet("/mensagem")
+public class AjaxServlet extends HttpServlet {
     @Override
-    protected void doGet(
-            HttpServletRequest request,
-            HttpServletResponse response)
-            throws IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+            throws ServletException, IOException{
+        String nome = req.getParameter("nome");
+        resp.setContentType("text/plain;charset=UTF-8");
+        PrintWriter out = resp.getWriter();
 
-        response.setContentType("text/html;charset=UTF-8");
-
-        response.getWriter().println(
-            "<h1>Hello World from Servlet!</h1>"
-        );
+        if(nome ==null || nome.isEmpty()){
+            out.print("Olá, visitante! Informe seu nome.");
+        } else {
+            out.print("Olá, " + nome + "! Resposta do Servlet sem recarregar a página.");
+        }
     }
 }

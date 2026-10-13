@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <title>Exemplo AJAX com Servlet</title>
     <link rel="stylesheet" href="style.css">
-    <script src="ajax.js"></script>
+    <script src="ajaxfetch.js"></script>
 </head>
 
 <body>
